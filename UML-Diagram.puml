@@ -1,0 +1,268 @@
+@startuml Car Rental System - Class Diagram
+
+' ============================================
+' FACTORY METHOD PATTERN
+' ============================================
+
+package "Factory Method Pattern" {
+    abstract class VehicleFactory {
+        +{abstract} createVehicle()
+        +orderVehicle()
+        +getFactoryName()
+    }
+    
+    class EconomyVehicleFactory {
+        +createVehicle()
+        +getFactoryName()
+    }
+    
+    class SUVVehicleFactory {
+        +createVehicle()
+        +getFactoryName()
+    }
+    
+    class LuxuryVehicleFactory {
+        +createVehicle()
+        +getFactoryName()
+    }
+    
+    VehicleFactory <|-- EconomyVehicleFactory
+    VehicleFactory <|-- SUVVehicleFactory
+    VehicleFactory <|-- LuxuryVehicleFactory
+}
+
+' ============================================
+' VEHICLE HIERARCHY
+' ============================================
+
+package "Vehicle Models" {
+    abstract class Vehicle {
+        -String id
+        -String brand
+        -String model
+        -int year
+        -String color
+        -String licensePlate
+        -VehicleState state
+        -double basePrice
+        -int mileage
+        -String currentLocation
+        
+        +{abstract} getCategory()
+        +{abstract} getDailyRate()
+        +{abstract} getFeatures()
+        +{abstract} getPassengerCapacity()
+        +{abstract} getInsuranceLevel()
+        +calculateRentalCost(days)
+    }
+    
+    class EconomyVehicle {
+        +getCategory()
+        +getDailyRate()
+        +getFeatures()
+        +getPassengerCapacity()
+        +getInsuranceLevel()
+        +getFuelEfficiency()
+    }
+    
+    class SUVVehicle {
+        +getCategory()
+        +getDailyRate()
+        +getFeatures()
+        +getPassengerCapacity()
+        +getInsuranceLevel()
+        +hasAllWheelDrive()
+        +getCargoCapacity()
+    }
+    
+    class LuxuryVehicle {
+        +getCategory()
+        +getDailyRate()
+        +getFeatures()
+        +getPassengerCapacity()
+        +getInsuranceLevel()
+        +hasChauffeurService()
+        +getVIPAmenities()
+    }
+    
+    Vehicle <|-- EconomyVehicle
+    Vehicle <|-- SUVVehicle
+    Vehicle <|-- LuxuryVehicle
+}
+
+' ============================================
+' STATE PATTERN
+' ============================================
+
+package "State Pattern" {
+    interface VehicleState {
+        +rent(Vehicle)
+        +returnVehicle(Vehicle)
+        +sendToMaintenance(Vehicle)
+        +sendToCleaning(Vehicle)
+        +complete(Vehicle)
+        +getStateName()
+        +canBeRented()
+    }
+    
+    class AvailableState {
+        +rent(Vehicle)
+        +returnVehicle(Vehicle)
+        +sendToMaintenance(Vehicle)
+        +sendToCleaning(Vehicle)
+        +complete(Vehicle)
+        +getStateName()
+        +canBeRented()
+    }
+    
+    class RentedState {
+        +rent(Vehicle)
+        +returnVehicle(Vehicle)
+        +sendToMaintenance(Vehicle)
+        +sendToCleaning(Vehicle)
+        +complete(Vehicle)
+        +getStateName()
+        +canBeRented()
+    }
+    
+    class MaintenanceState {
+        +rent(Vehicle)
+        +returnVehicle(Vehicle)
+        +sendToMaintenance(Vehicle)
+        +sendToCleaning(Vehicle)
+        +complete(Vehicle)
+        +getStateName()
+        +canBeRented()
+    }
+    
+    class CleaningState {
+        +rent(Vehicle)
+        +returnVehicle(Vehicle)
+        +sendToMaintenance(Vehicle)
+        +sendToCleaning(Vehicle)
+        +complete(Vehicle)
+        +getStateName()
+        +canBeRented()
+    }
+    
+    VehicleState <|.. AvailableState
+    VehicleState <|.. RentedState
+    VehicleState <|.. MaintenanceState
+    VehicleState <|.. CleaningState
+}
+
+' ============================================
+' TEMPLATE METHOD PATTERN
+' ============================================
+
+package "Template Method Pattern" {
+    abstract class RentalProcess {
+        #Vehicle vehicle
+        #String customerId
+        #String customerName
+        #LocalDate startDate
+        #LocalDate endDate
+        #int rentalDays
+        #double totalCost
+        
+        +processRental() : Map
+        -checkAvailability()
+        -processPayment()
+        -deliverVehicle()
+        -finalize()
+        
+        #{abstract} verifyCustomer()
+        #{abstract} inspectVehicle()
+        #{abstract} calculateCosts()
+        #{abstract} generateContract()
+        #addAdditionalServices()
+    }
+    
+    class EconomyRentalProcess {
+        #verifyCustomer()
+        #inspectVehicle()
+        #calculateCosts()
+        #generateContract()
+    }
+    
+    class SUVRentalProcess {
+        #verifyCustomer()
+        #inspectVehicle()
+        #calculateCosts()
+        #generateContract()
+        #addAdditionalServices()
+    }
+    
+    class LuxuryRentalProcess {
+        #verifyCustomer()
+        #inspectVehicle()
+        #calculateCosts()
+        #generateContract()
+        #addAdditionalServices()
+    }
+    
+    RentalProcess <|-- EconomyRentalProcess
+    RentalProcess <|-- SUVRentalProcess
+    RentalProcess <|-- LuxuryRentalProcess
+}
+
+' ============================================
+' SERVICE LAYER
+' ============================================
+
+package "Services" {
+    class VehicleRentalService {
+        -Map<String, Vehicle> vehicleInventory
+        -Map<String, VehicleFactory> factories
+        
+        +getAvailableVehicles()
+        +getVehiclesByCategory()
+        +getVehicleById()
+        +rentVehicle()
+        +returnVehicle()
+        +sendToMaintenance()
+        +completeProcess()
+        +displayInventoryStatus()
+    }
+}
+
+' ============================================
+' RELATIONSHIPS
+' ============================================
+
+VehicleFactory ..> Vehicle : creates
+Vehicle --> VehicleState : has
+RentalProcess ..> Vehicle : uses
+VehicleRentalService --> VehicleFactory : uses
+VehicleRentalService --> Vehicle : manages
+VehicleRentalService --> RentalProcess : uses
+
+note right of VehicleFactory
+  Factory Method Pattern
+  --
+  Crea diferentes tipos de
+  vehículos sin especificar
+  la clase exacta
+end note
+
+note right of VehicleState
+  State Pattern
+  --
+  Gestiona transiciones entre
+  estados del vehículo:
+  - Available
+  - Rented
+  - Maintenance
+  - Cleaning
+end note
+
+note right of RentalProcess
+  Template Method Pattern
+  --
+  Define el proceso estándar
+  de renta permitiendo
+  personalización por
+  categoría
+end note
+
+@enduml

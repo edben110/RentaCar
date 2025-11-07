@@ -1,0 +1,56 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="suvBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff8c00;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#cc6600;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="#e8f4f8"/>
+  
+  <!-- Road -->
+  <rect x="0" y="220" width="400" height="80" fill="#555"/>
+  <rect x="0" y="255" width="100" height="8" fill="#ffd700"/>
+  <rect x="120" y="255" width="100" height="8" fill="#ffd700"/>
+  <rect x="240" y="255" width="100" height="8" fill="#ffd700"/>
+  
+  <!-- Shadow -->
+  <ellipse cx="200" cy="220" rx="70" ry="18" fill="#333" opacity="0.3"/>
+  
+  <!-- Main body - larger and higher -->
+  <rect x="90" y="130" width="220" height="80" rx="20" fill="url(#suvBody)"/>
+  
+  <!-- Roof - boxier -->
+  <rect x="120" y="90" width="160" height="45" rx="10" fill="url(#suvBody)" stroke="#cc6600" stroke-width="2"/>
+  
+  <!-- Windows -->
+  <rect x="125" y="100" width="70" height="30" rx="5" fill="#87ceeb" opacity="0.6"/>
+  <rect x="205" y="100" width="70" height="30" rx="5" fill="#87ceeb" opacity="0.6"/>
+  
+  <!-- Bumpers -->
+  <rect x="80" y="160" width="15" height="35" rx="5" fill="#333"/>
+  <rect x="305" y="160" width="15" height="35" rx="5" fill="#333"/>
+  
+  <!-- Wheels - larger -->
+  <circle cx="135" cy="210" r="30" fill="#222"/>
+  <circle cx="135" cy="210" r="20" fill="#666"/>
+  <circle cx="135" cy="210" r="10" fill="#ccc"/>
+  
+  <circle cx="265" cy="210" r="30" fill="#222"/>
+  <circle cx="265" cy="210" r="20" fill="#666"/>
+  <circle cx="265" cy="210" r="10" fill="#ccc"/>
+  
+  <!-- Headlights -->
+  <ellipse cx="305" cy="155" rx="10" ry="15" fill="#ffeb3b"/>
+  <ellipse cx="95" cy="155" rx="10" ry="15" fill="#ff5252"/>
+  
+  <!-- Door lines -->
+  <line x1="200" y1="135" x2="200" y2="210" stroke="#cc6600" stroke-width="3"/>
+  
+  <!-- Roof rack -->
+  <rect x="130" y="85" width="140" height="5" rx="2" fill="#333"/>
+  
+  <!-- Text -->
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">SUV</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="luxuryBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#4a4a4a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="luxuryAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffed4e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="#e8f4f8"/>
+  
+  <!-- Road -->
+  <rect x="0" y="220" width="400" height="80" fill="#555"/>
+  <rect x="0" y="255" width="100" height="8" fill="#ffd700"/>
+  <rect x="120" y="255" width="100" height="8" fill="#ffd700"/>
+  <rect x="240" y="255" width="100" height="8" fill="#ffd700"/>
+  
+  <!-- Shadow -->
+  <ellipse cx="200" cy="215" rx="65" ry="20" fill="#333" opacity="0.4"/>
+  
+  <!-- Main body - sleek design -->
+  <path d="M 90 170 Q 90 145 120 145 L 280 145 Q 310 145 310 170 L 310 200 L 90 200 Z" 
+        fill="url(#luxuryBody)" stroke="#000" stroke-width="2"/>
+  
+  <!-- Roof - sporty slope -->
+  <path d="M 130 145 Q 140 105 200 100 Q 260 105 270 145 Z" 
+        fill="url(#luxuryBody)" stroke="#000" stroke-width="2"/>
+  
+  <!-- Windows - tinted -->
+  <path d="M 135 140 Q 145 115 200 112 Q 210 115 215 140 Z" fill="#1a1a1a" opacity="0.8"/>
+  <path d="M 220 140 Q 230 115 265 135 Z" fill="#1a1a1a" opacity="0.8"/>
+  
+  <!-- Gold accent line -->
+  <path d="M 95 175 L 305 175" stroke="url(#luxuryAccent)" stroke-width="3"/>
+  
+  <!-- Wheels - low profile -->
+  <circle cx="135" cy="210" r="28" fill="#1a1a1a"/>
+  <circle cx="135" cy="210" r="18" fill="#333"/>
+  <circle cx="135" cy="210" r="10" fill="#ffd700"/>
+  <circle cx="135" cy="210" r="5" fill="#1a1a1a"/>
+  
+  <circle cx="265" cy="210" r="28" fill="#1a1a1a"/>
+  <circle cx="265" cy="210" r="18" fill="#333"/>
+  <circle cx="265" cy="210" r="10" fill="#ffd700"/>
+  <circle cx="265" cy="210" r="5" fill="#1a1a1a"/>
+  
+  <!-- Headlights - LED style -->
+  <rect x="300" y="160" width="8" height="25" rx="2" fill="#fff"/>
+  <rect x="305" y="160" width="3" height="25" fill="#00d4ff"/>
+  
+  <!-- Taillights -->
+  <rect x="92" y="160" width="8" height="25" rx="2" fill="#ff0040"/>
+  
+  <!-- Spoiler -->
+  <rect x="100" y="97" width="15" height="5" rx="2" fill="#1a1a1a"/>
+  
+  <!-- Side mirror -->
+  <ellipse cx="295" cy="135" rx="8" ry="12" fill="#1a1a1a" stroke="#ffd700" stroke-width="1"/>
+  <ellipse cx="105" cy="135" rx="8" ry="12" fill="#1a1a1a" stroke="#ffd700" stroke-width="1"/>
+  
+  <!-- Exhaust -->
+  <ellipse cx="95" cy="205" rx="5" ry="8" fill="#666"/>
+  <ellipse cx="92" cy="205" rx="3" ry="6" fill="#333"/>
+  
+  <!-- Text -->
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#ffd700" text-anchor="middle">LUXURY</text>
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="none" stroke="#fff" stroke-width="0.5" text-anchor="middle">LUXURY</text>
+</svg>

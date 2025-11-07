@@ -1,0 +1,49 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="carBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a90e2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2c5aa0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="300" fill="#e8f4f8"/>
+  
+  <!-- Road -->
+  <rect x="0" y="220" width="400" height="80" fill="#555"/>
+  <rect x="0" y="255" width="100" height="8" fill="#ffd700"/>
+  <rect x="120" y="255" width="100" height="8" fill="#ffd700"/>
+  <rect x="240" y="255" width="100" height="8" fill="#ffd700"/>
+  
+  <!-- Car Body -->
+  <ellipse cx="200" cy="210" rx="55" ry="15" fill="#333" opacity="0.3"/>
+  
+  <!-- Main body -->
+  <rect x="100" y="150" width="200" height="60" rx="15" fill="url(#carBody)"/>
+  
+  <!-- Roof -->
+  <path d="M 140 150 Q 150 110 200 110 Q 250 110 260 150 Z" fill="url(#carBody)" stroke="#2c5aa0" stroke-width="2"/>
+  
+  <!-- Windows -->
+  <path d="M 145 145 Q 155 120 200 120 Q 210 120 210 145 Z" fill="#87ceeb" opacity="0.6"/>
+  <path d="M 215 145 Q 215 120 245 120 Q 255 145 255 145 Z" fill="#87ceeb" opacity="0.6"/>
+  
+  <!-- Wheels -->
+  <circle cx="140" cy="210" r="25" fill="#222"/>
+  <circle cx="140" cy="210" r="15" fill="#666"/>
+  <circle cx="140" cy="210" r="8" fill="#ccc"/>
+  
+  <circle cx="260" cy="210" r="25" fill="#222"/>
+  <circle cx="260" cy="210" r="15" fill="#666"/>
+  <circle cx="260" cy="210" r="8" fill="#ccc"/>
+  
+  <!-- Headlights -->
+  <ellipse cx="295" cy="165" rx="8" ry="12" fill="#ffeb3b"/>
+  <ellipse cx="105" cy="165" rx="8" ry="12" fill="#ff5252"/>
+  
+  <!-- Door lines -->
+  <line x1="200" y1="155" x2="200" y2="210" stroke="#2c5aa0" stroke-width="2"/>
+  
+  <!-- Text -->
+  <text x="200" y="280" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#fff" text-anchor="middle">ECONOMY</text>
+</svg>
